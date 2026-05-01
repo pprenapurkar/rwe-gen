@@ -7,6 +7,37 @@ into structured observational analyses using OMOP clinical data.
 
 ---
 
+## 🧠 What Makes This Different
+
+This is not a chatbot wrapper. It's a **production-grade guardrailed LLM pipeline** 
+built for a domain where hallucinations are unacceptable — clinical research.
+
+**The Golden Rule, enforced architecturally:**
+> GROQ generates the PROTOCOL only · ATHENA generates CONCEPT IDs only  
+> PostgreSQL generates ALL numbers · React displays what the DB returned — never what the LLM estimated
+
+---
+
+## 🛡️ Guardrail Stack (at a glance)
+
+| Layer | What it does |
+|---|---|
+| Two-stage generation | LLM outputs a small interpretation object — Python assembles the full protocol deterministically |
+| Schema validation + retry | Every LLM output validated against `jsonschema`; corrective prompt auto-fires on failure |
+| Second LLM as critic | Optional verifier model reviews for clinical/study-design flaws before proceeding |
+| Human-in-the-loop | `ready_for_execution: false` by default — SQL is locked until a human approves |
+| Ambiguity blocking | Ambiguous concept mappings hard-block execution — system never auto-picks |
+| Deterministic mapping | No embeddings, no LLM. Same input → same output, every time. Fully auditable |
+
+---
+
+## ⚙️ Stack
+
+`FastAPI` · `React` · `PostgreSQL` · `GROQ / Llama 3.1 70B` · `OHDSI ATHENA` · `IMO Normalize` · `Docker`
+
+---
+---
+
 ## Team
 
 | Name     | Role                  | Area                        |
